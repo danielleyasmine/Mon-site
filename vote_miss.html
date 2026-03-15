@@ -5,97 +5,252 @@
 <title>Vote Miss Soirée Culturelle</title>
 
 <style>
-
-body{
-font-family: Arial;
-background:#f2f2f2;
-text-align:center;
+body {
+	font-family: 'Segoe UI', Arial, sans-serif;
+	background: linear-gradient(135deg, #f2f2f2 60%, #b30059 100%);
+	min-height: 100vh;
+	margin: 0;
+	text-align: center;
 }
-
-h1{
-color:#b30059;
+h1, h2, h3 {
+	color: #b30059;
+	font-weight: bold;
+	margin-bottom: 8px;
 }
-
-.container{
-display:flex;
-justify-content:center;
-gap:40px;
-margin-top:30px;
+.encadre {
+	border: 2px solid #b30059;
+	border-radius: 16px;
+	padding: 12px 24px;
+	background: rgba(255,255,255,0.85);
+	box-shadow: 0 4px 24px rgba(179,0,89,0.10);
+	display: inline-block;
+	margin-bottom: 16px;
 }
-
-.card{
-background:white;
-padding:20px;
-border-radius:10px;
-box-shadow:0 0 10px gray;
-width:250px;
+.container {
+	display: flex;
+	justify-content: center;
+	gap: 40px;
+	margin-top: 30px;
+	flex-wrap: wrap;
 }
-
-img{
-width:100%;
-border-radius:10px;
+.card {
+	background: #fff;
+	padding: 32px 20px 24px 20px;
+	border-radius: 16px;
+	box-shadow: 0 0 16px #b30059;
+	width: 320px;
+	margin-bottom: 24px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
 }
-
-button{
-margin-top:10px;
-padding:10px;
-border:none;
-background:#b30059;
-color:white;
-font-size:16px;
-cursor:pointer;
-border-radius:5px;
+img {
+	width: 100%;
+	border-radius: 12px;
+	margin-bottom: 12px;
+	box-shadow: 0 0 16px #b30059;
 }
-
-button:hover{
-background:#800040;
+.vote-btn {
+	margin-top: 10px;
+	padding: 16px 32px;
+	font-size: 1.2rem;
+	font-weight: bold;
+	color: #fff;
+	background: linear-gradient(90deg,#b30059,#800040);
+	border: none;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(179,0,89,0.15);
+	cursor: pointer;
+	transition: background 0.3s;
 }
-
+.vote-btn:hover {
+	background: linear-gradient(90deg,#800040,#b30059);
+}
+.selected {
+	outline: 3px solid #800040;
+	background: #ffe6f0;
+}
+.vote-result {
+	margin-top: 12px;
+	font-size: 1.1rem;
+	color: #b30059;
+	font-weight: bold;
+}
+.vote-message {
+	margin-top: 24px;
+	font-size: 1.2rem;
+	color: #800040;
+	font-weight: bold;
+}
 </style>
 
 <script>
+// Master class : vote visible par tous, modification possible une fois, boutons toujours fonctionnels
+// Utilisation du stockage local pour afficher les votes, mais aussi actualisation à chaque chargement
+document.addEventListener('DOMContentLoaded', function() {
+    let vote1 = parseInt(localStorage.getItem('vote1')) || 0;
+    let vote2 = parseInt(localStorage.getItem('vote2')) || 0;
+    let selected = localStorage.getItem('selected') || null;
+    let hasVoted = localStorage.getItem('hasVoted') === 'true';
+    let hasChanged = localStorage.getItem('hasChanged') === 'true';
 
-let vote1=0;
-let vote2=0;
+    // Affichage votes à chaque chargement
+    document.getElementById('result1').textContent = vote1 + ' votes';
+    document.getElementById('result2').textContent = vote2 + ' votes';
 
-function voteMiss1(){
-vote1++;
-document.getElementById("result1").innerHTML=vote1+" votes";
-}
+    const btn1 = document.getElementById('btn1');
+    const btn2 = document.getElementById('btn2');
+    const card1 = document.getElementById('card1');
+    const card2 = document.getElementById('card2');
+    const message = document.getElementById('vote-message');
+    const changeBtn = document.getElementById('change-vote-btn');
 
-function voteMiss2(){
-vote2++;
-document.getElementById("result2").innerHTML=vote2+" votes";
-}
+    // Affichage sélection
+    if (selected === '1') {
+        card1.classList.add('selected');
+        card2.classList.remove('selected');
+    } else if (selected === '2') {
+        card2.classList.add('selected');
+        card1.classList.remove('selected');
+    }
 
+    // Toujours afficher les votes
+    function updateVotes() {
+        document.getElementById('result1').textContent = vote1 + ' votes';
+        document.getElementById('result2').textContent = vote2 + ' votes';
+    }
+
+    // Si déjà voté
+    if (hasVoted) {
+        btn1.disabled = true;
+        btn2.disabled = true;
+        if (selected === '1') {
+            card1.classList.add('selected');
+            card2.classList.remove('selected');
+        } else if (selected === '2') {
+            card2.classList.add('selected');
+            card1.classList.remove('selected');
+        }
+        if (!hasChanged) {
+            changeBtn.style.display = 'inline-block';
+            message.textContent = 'Vous avez voté. Vous pouvez modifier votre choix une seule fois.';
+        } else {
+            changeBtn.style.display = 'none';
+            message.textContent = 'Votre vote final a été enregistré. Merci !';
+        }
+        updateVotes();
+        // Permet d'afficher les votes même si les boutons sont désactivés
+        return;
+    }
+
+    btn1.disabled = false;
+    btn2.disabled = false;
+    changeBtn.style.display = 'none';
+
+    btn1.addEventListener('click', function() {
+        card1.classList.add('selected');
+        card2.classList.remove('selected');
+        localStorage.setItem('selected', '1');
+        message.textContent = 'Vous avez sélectionné Miss N°1. Cliquez à nouveau pour valider votre vote.';
+        btn1.onclick = function() {
+            vote1++;
+            localStorage.setItem('vote1', vote1);
+            localStorage.setItem('hasVoted', 'true');
+            updateVotes();
+            btn1.disabled = true;
+            btn2.disabled = true;
+            changeBtn.style.display = 'inline-block';
+            message.textContent = 'Merci pour votre vote ! Vous pouvez modifier votre choix une seule fois.';
+        };
+    });
+
+    btn2.addEventListener('click', function() {
+        card2.classList.add('selected');
+        card1.classList.remove('selected');
+        localStorage.setItem('selected', '2');
+        message.textContent = 'Vous avez sélectionné Miss N°2. Cliquez à nouveau pour valider votre vote.';
+        btn2.onclick = function() {
+            vote2++;
+            localStorage.setItem('vote2', vote2);
+            localStorage.setItem('hasVoted', 'true');
+            updateVotes();
+            btn1.disabled = true;
+            btn2.disabled = true;
+            changeBtn.style.display = 'inline-block';
+            message.textContent = 'Merci pour votre vote ! Vous pouvez modifier votre choix une seule fois.';
+        };
+    });
+
+    // Modifier le vote une seule fois
+    changeBtn.addEventListener('click', function() {
+        if (hasChanged) return;
+        btn1.disabled = false;
+        btn2.disabled = false;
+        changeBtn.style.display = 'none';
+        localStorage.setItem('hasVoted', 'false');
+        message.textContent = 'Sélectionnez un nouveau candidat puis validez. Ce changement sera définitif.';
+        btn1.onclick = function() {
+            if (selected === '2') vote2--;
+            if (selected === '1') vote1--;
+            vote1++;
+            localStorage.setItem('vote1', vote1);
+            localStorage.setItem('selected', '1');
+            localStorage.setItem('hasChanged', 'true');
+            localStorage.setItem('hasVoted', 'true');
+            updateVotes();
+            btn1.disabled = true;
+            btn2.disabled = true;
+            message.textContent = 'Votre vote final a été enregistré. Merci !';
+        };
+        btn2.onclick = function() {
+            if (selected === '1') vote1--;
+            if (selected === '2') vote2--;
+            vote2++;
+            localStorage.setItem('vote2', vote2);
+            localStorage.setItem('selected', '2');
+            localStorage.setItem('hasChanged', 'true');
+            localStorage.setItem('hasVoted', 'true');
+            updateVotes();
+            btn1.disabled = true;
+            btn2.disabled = true;
+            message.textContent = 'Votre vote final a été enregistré. Merci !';
+        };
+    });
+
+    // Actualise votes à chaque chargement
+    updateVotes();
+});
 </script>
 
 </head>
 
 <body>
 
-<h1>MISS SOIRÉE CULTURELLE</h1>
-<h3>Faculté des Sciences</h3>
+<h1 class="encadre">MISS SOIRÉE CULTURELLE</h1>
+<h3 class="encadre">Faculté des Sciences</h3>
 
 <div class="container">
-
-<div class="card">
-<img src="miss1.jpg">
-<h3>Miss N°1</h3>
-<p>DJIDJIOUA MANDARI PAULE</p>
-<button onclick="voteMiss1()">Voter</button>
-<p id="result1">0 votes</p>
+    <div class="card" id="card1">
+        <img src="images/miss1.jpeg" alt="Miss N°1">
+        <h3>Miss N°1</h3>
+        <p style="font-weight:bold;color:#800040;font-size:1.1rem;">DJIDJIOUA MANDARI PAULE</p>
+        <p style="color:#555;font-size:0.95rem;margin-bottom:16px;">Élégance, charisme et passion</p>
+        <button id="btn1" class="vote-btn">Voter</button>
+        <p id="result1" class="vote-result">0 votes</p>
+    </div>
+    <div class="card" id="card2">
+        <img src="images/miss2.jpeg" alt="Miss N°2">
+        <h3>Miss N°2</h3>
+        <p style="font-weight:bold;color:#800040;font-size:1.1rem;">NDZIE ETEME ROSA MERVEILLE</p>
+        <p style="color:#555;font-size:0.95rem;margin-bottom:16px;">Beauté, intelligence et engagement</p>
+        <button id="btn2" class="vote-btn">Voter</button>
+        <p id="result2" class="vote-result">0 votes</p>
+    </div>
 </div>
-
-<div class="card">
-<img src="miss2.jpg">
-<h3>Miss N°2</h3>
-<p>NDZIE ETEME ROSA MERVEILLE</p>
-<button onclick="voteMiss2()">Voter</button>
-<p id="result2">0 votes</p>
+<div style="margin-top:24px;">
+    <button id="change-vote-btn" class="vote-btn" style="display:none;background:#ff9800;">Modifier mon vote</button>
 </div>
-
-</div>
+<div id="vote-message" class="vote-message"></div>
 
 </body>
 </html>

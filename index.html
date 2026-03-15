@@ -13,35 +13,52 @@
 <body>
 
 <div class="vote-header">
-	<h1>Miss Soirée Culturelle</h1>
-	<h2>Faculté des Sciences - Université de Bertoua</h2>
-	<p class="vote-desc">Bienvenue sur la page officielle de vote.<br>Élisez la Miss de la Soirée Culturelle !<br><span style="color:#b30059;font-weight:bold;">Un seul vote par personne est autorisé.</span></p>
+  <h1 class="encadre">Miss Soirée Culturelle</h1>
+  <h2 class="encadre">Faculté des Sciences - Université de Bertoua</h2>
+  <p class="vote-desc">Bienvenue sur la page officielle de vote.<br>Élisez la Miss de la Soirée Culturelle !<br><span style="color:#b30059;font-weight:bold;">Un seul vote par personne est autorisé.</span></p>
 </div>
-<div class="vote-intro" style="max-width:700px;margin:0 auto 32px auto;background:rgba(255,255,255,0.85);padding:24px 32px;border-radius:16px;box-shadow:0 4px 24px rgba(179,0,89,0.10);">
-	<h3 style="color:#800040;margin-bottom:8px;">Présentation des candidates</h3>
-	<p style="color:#333;font-size:1.1rem;">Découvrez les candidates et votez pour celle qui incarne le mieux l’esprit de la Faculté des Sciences.<br>Votre participation est précieuse !</p>
+<div class="vote-intro encadre">
+  <h3>Présentation des candidates</h3>
+  <p>Découvrez les candidates et votez pour celle qui incarne le mieux l’esprit de la Faculté des Sciences.<br>Votre participation est précieuse !</p>
 </div>
-<div class="container">
-	<div class="card">
-		<img src="images/miss1.jpeg" alt="Miss N°1" style="box-shadow:0 0 16px #b30059;">
-		<h3>Miss N°1</h3>
-		<p style="font-weight:bold;color:#800040;font-size:1.1rem;">DJIDJIOUA MANDARI PAULE</p>
-		<p style="color:#555;font-size:0.95rem;margin-bottom:16px;">Élégance, charisme et passion</p>
-		<button id="btn1">Voter</button>
-		<p id="result1" style="margin-top:12px;font-size:1.1rem;color:#b30059;font-weight:bold;">0 votes</p>
-	</div>
-	<div class="card">
-		<img src="images/miss2.jpeg" alt="Miss N°2" style="box-shadow:0 0 16px #b30059;">
-		<h3>Miss N°2</h3>
-		<p style="font-weight:bold;color:#800040;font-size:1.1rem;">NDZIE ETEME ROSA MERVEILLE</p>
-		<p style="color:#555;font-size:0.95rem;margin-bottom:16px;">Beauté, intelligence et engagement</p>
-		<button id="btn2">Voter</button>
-		<p id="result2" style="margin-top:12px;font-size:1.1rem;color:#b30059;font-weight:bold;">0 votes</p>
-	</div>
+<div style="margin:32px auto;text-align:center;">
+  <a href="vote_miss.html" class="btn-accueil">Accéder à la page de vote</a>
+</div>
+<!-- Les candidates ne sont plus affichées ici, elles seront sur vote_miss.html -->
+<style>
+.encadre {
+	border: 2px solid #b30059;
+	border-radius: 16px;
+	padding: 12px 24px;
+	background: rgba(255,255,255,0.85);
+	box-shadow: 0 4px 24px rgba(179,0,89,0.10);
+	display: inline-block;
+	margin-bottom: 16px;
+}
+.btn-accueil {
+	display: inline-block;
+	padding: 16px 32px;
+	font-size: 1.3rem;
+	font-weight: bold;
+	color: #fff;
+	background: linear-gradient(90deg,#b30059,#800040);
+	border: none;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(179,0,89,0.15);
+	text-decoration: none;
+	transition: background 0.3s;
+}
+.btn-accueil:hover {
+	background: linear-gradient(90deg,#800040,#b30059);
+}
+</style>
 </div>
 <div class="vote-footer">
 	<p>© 2026 Faculté des Sciences, Université de Bertoua. Tous droits réservés.</p>
 </div>
+	<div style="margin-top:40px;text-align:center;">
+	    <a href="vote_miss.html" style="display:inline-block;background:#b30059;color:#fff;font-weight:bold;font-size:1.2rem;padding:16px 32px;border-radius:12px;text-decoration:none;box-shadow:0 4px 16px rgba(179,0,89,0.15);transition:background 0.2s;">Commencer le vote</a>
+	</div>
 
 </body>
 </html>
