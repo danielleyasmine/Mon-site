@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Vote Miss Soirée Culturelle</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+}
+
+h1{
+color:#b30059;
+}
+
+.container{
+display:flex;
+justify-content:center;
+gap:40px;
+margin-top:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+width:250px;
+}
+
+img{
+width:100%;
+border-radius:10px;
+}
+
+button{
+margin-top:10px;
+padding:10px;
+border:none;
+background:#b30059;
+color:white;
+font-size:16px;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#800040;
+}
+
+</style>
+
+<script>
+
+let vote1=0;
+let vote2=0;
+
+function voteMiss1(){
+vote1++;
+document.getElementById("result1").innerHTML=vote1+" votes";
+}
+
+function voteMiss2(){
+vote2++;
+document.getElementById("result2").innerHTML=vote2+" votes";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h1>MISS SOIRÉE CULTURELLE</h1>
+<h3>Faculté des Sciences</h3>
+
+<div class="container">
+
+<div class="card">
+<img src="miss1.jpg">
+<h3>Miss N°1</h3>
+<p>DJIDJIOUA MANDARI PAULE</p>
+<button onclick="voteMiss1()">Voter</button>
+<p id="result1">0 votes</p>
+</div>
+
+<div class="card">
+<img src="miss2.jpg">
+<h3>Miss N°2</h3>
+<p>NDZIE ETEME ROSA MERVEILLE</p>
+<button onclick="voteMiss2()">Voter</button>
+<p id="result2">0 votes</p>
+</div>
+
+</div>
+
+</body>
+</html>
