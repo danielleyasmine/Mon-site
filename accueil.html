@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Bienvenue - Miss Soirée Culturelle</title>
+    <link rel="stylesheet" href="styles.css/main.css">
+    <style>
+        .welcome-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f2f2f2 60%, #b30059 100%);
+        }
+        .welcome-box {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(179,0,89,0.15);
+            text-align: center;
+        }
+        .welcome-title {
+            color: #b30059;
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+        .welcome-subtitle {
+            color: #333;
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+        }
+        .welcome-btn {
+            background: #b30059;
+            color: #fff;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .welcome-btn:hover {
+            background: #800040;
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container">
+        <div class="welcome-box">
+            <div class="welcome-title">Miss Soirée Culturelle</div>
+            <div class="welcome-subtitle">Faculté des Sciences - Université de Bertoua</div>
+            <p>Bienvenue sur la plateforme officielle de vote pour élire la Miss de la Soirée Culturelle.<br>Votre voix compte ! Cliquez sur le bouton ci-dessous pour commencer le vote.</p>
+            <button class="welcome-btn" onclick="window.location.href='index.html'">Commencer le vote</button>
+        </div>
+    </div>
+</body>
+</html>
