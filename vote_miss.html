@@ -85,18 +85,13 @@ img {
 </style>
 
 <script>
-// Master class : vote visible par tous, modification possible une fois, boutons toujours fonctionnels
-// Utilisation du stockage local pour afficher les votes, mais aussi actualisation à chaque chargement
+// Version optimisée : expérience parfaite, messages clairs, modification possible une fois, gestion fiable des boutons
 document.addEventListener('DOMContentLoaded', function() {
     let vote1 = parseInt(localStorage.getItem('vote1')) || 0;
     let vote2 = parseInt(localStorage.getItem('vote2')) || 0;
     let selected = localStorage.getItem('selected') || null;
     let hasVoted = localStorage.getItem('hasVoted') === 'true';
     let hasChanged = localStorage.getItem('hasChanged') === 'true';
-
-    // Affichage votes à chaque chargement
-    document.getElementById('result1').textContent = vote1 + ' votes';
-    document.getElementById('result2').textContent = vote2 + ' votes';
 
     const btn1 = document.getElementById('btn1');
     const btn2 = document.getElementById('btn2');
@@ -105,32 +100,26 @@ document.addEventListener('DOMContentLoaded', function() {
     const message = document.getElementById('vote-message');
     const changeBtn = document.getElementById('change-vote-btn');
 
-    // Affichage sélection
-    if (selected === '1') {
-        card1.classList.add('selected');
-        card2.classList.remove('selected');
-    } else if (selected === '2') {
-        card2.classList.add('selected');
-        card1.classList.remove('selected');
-    }
-
-    // Toujours afficher les votes
     function updateVotes() {
         document.getElementById('result1').textContent = vote1 + ' votes';
         document.getElementById('result2').textContent = vote2 + ' votes';
     }
 
-    // Si déjà voté
+    function updateSelection() {
+        card1.classList.remove('selected');
+        card2.classList.remove('selected');
+        if (selected === '1') card1.classList.add('selected');
+        if (selected === '2') card2.classList.add('selected');
+    }
+
+    updateVotes();
+    updateSelection();
+
+    // Gestion des boutons
     if (hasVoted) {
         btn1.disabled = true;
         btn2.disabled = true;
-        if (selected === '1') {
-            card1.classList.add('selected');
-            card2.classList.remove('selected');
-        } else if (selected === '2') {
-            card2.classList.add('selected');
-            card1.classList.remove('selected');
-        }
+        updateSelection();
         if (!hasChanged) {
             changeBtn.style.display = 'inline-block';
             message.textContent = 'Vous avez voté. Vous pouvez modifier votre choix une seule fois.';
@@ -138,20 +127,20 @@ document.addEventListener('DOMContentLoaded', function() {
             changeBtn.style.display = 'none';
             message.textContent = 'Votre vote final a été enregistré. Merci !';
         }
-        updateVotes();
-        // Permet d'afficher les votes même si les boutons sont désactivés
         return;
+    } else {
+        btn1.disabled = false;
+        btn2.disabled = false;
+        changeBtn.style.display = 'none';
+        message.textContent = 'Sélectionnez une candidate puis validez votre vote.';
     }
 
-    btn1.disabled = false;
-    btn2.disabled = false;
-    changeBtn.style.display = 'none';
-
+    // Sélection
     btn1.addEventListener('click', function() {
-        card1.classList.add('selected');
-        card2.classList.remove('selected');
+        selected = '1';
         localStorage.setItem('selected', '1');
-        message.textContent = 'Vous avez sélectionné Miss N°1. Cliquez à nouveau pour valider votre vote.';
+        updateSelection();
+        message.textContent = 'Cliquez à nouveau sur "Voter" pour valider votre choix.';
         btn1.onclick = function() {
             vote1++;
             localStorage.setItem('vote1', vote1);
@@ -165,10 +154,10 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     btn2.addEventListener('click', function() {
-        card2.classList.add('selected');
-        card1.classList.remove('selected');
+        selected = '2';
         localStorage.setItem('selected', '2');
-        message.textContent = 'Vous avez sélectionné Miss N°2. Cliquez à nouveau pour valider votre vote.';
+        updateSelection();
+        message.textContent = 'Cliquez à nouveau sur "Voter" pour valider votre choix.';
         btn2.onclick = function() {
             vote2++;
             localStorage.setItem('vote2', vote2);
@@ -181,23 +170,25 @@ document.addEventListener('DOMContentLoaded', function() {
         };
     });
 
-    // Modifier le vote une seule fois
+    // Modification du vote (une seule fois)
     changeBtn.addEventListener('click', function() {
         if (hasChanged) return;
         btn1.disabled = false;
         btn2.disabled = false;
         changeBtn.style.display = 'none';
         localStorage.setItem('hasVoted', 'false');
-        message.textContent = 'Sélectionnez un nouveau candidat puis validez. Ce changement sera définitif.';
+        message.textContent = 'Sélectionnez une nouvelle candidate puis validez. Ce changement sera définitif.';
         btn1.onclick = function() {
             if (selected === '2') vote2--;
             if (selected === '1') vote1--;
             vote1++;
+            selected = '1';
             localStorage.setItem('vote1', vote1);
             localStorage.setItem('selected', '1');
             localStorage.setItem('hasChanged', 'true');
             localStorage.setItem('hasVoted', 'true');
             updateVotes();
+            updateSelection();
             btn1.disabled = true;
             btn2.disabled = true;
             message.textContent = 'Votre vote final a été enregistré. Merci !';
@@ -206,19 +197,18 @@ document.addEventListener('DOMContentLoaded', function() {
             if (selected === '1') vote1--;
             if (selected === '2') vote2--;
             vote2++;
+            selected = '2';
             localStorage.setItem('vote2', vote2);
             localStorage.setItem('selected', '2');
             localStorage.setItem('hasChanged', 'true');
             localStorage.setItem('hasVoted', 'true');
             updateVotes();
+            updateSelection();
             btn1.disabled = true;
             btn2.disabled = true;
             message.textContent = 'Votre vote final a été enregistré. Merci !';
         };
     });
-
-    // Actualise votes à chaque chargement
-    updateVotes();
 });
 </script>
 
